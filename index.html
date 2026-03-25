@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Achadinhos das Noivas – Ofertas Exclusivas para o Seu Casamento</title>
+  <meta name="description" content="Grupo exclusivo com os melhores achadinhos, cupons e descontos para noivas. Entre agora e economize no seu casamento!" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary:   #E8325A;
+      --primary-2: #C41E45;
+      --light:     #FF7096;
+      --blush:     #FFD6E0;
+      --gold:      #F0A500;
+      --gold-light:#FFF0C0;
+      --bg:        #FFF7F9;
+      --text:      #3D1A26;
+      --white:     #FFFFFF;
+      --shadow:    rgba(232, 50, 90, 0.15);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Largura máxima global */
+    .page-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      background: var(--bg);
+      box-shadow: 0 0 60px rgba(0,0,0,0.08);
+      overflow: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ── Skip Link ── */
+    .skip-link {
+      position: absolute; top: -40px; left: 0;
+      background: var(--primary); color: #fff;
+      padding: 8px 16px; z-index: 9999;
+      border-radius: 0 0 8px 0; transition: top 0.2s;
+    }
+    .skip-link:focus { top: 0; }
+
+    /* ── Banner Topo ── */
+    .top-banner {
+      background: linear-gradient(90deg, var(--primary-2), var(--primary), #FF6B8A);
+      color: #fff;
+      text-align: center;
+      padding: 9px 16px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      background: linear-gradient(160deg, #C41E45 0%, #E8325A 50%, #FF8FA8 100%);
+      color: #fff;
+      text-align: center;
+      padding: 2.8rem 1.5rem 6rem; /* extra bottom para o card flutuar */
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 18% 25%, rgba(255,255,255,0.13) 0%, transparent 50%),
+        radial-gradient(circle at 82% 75%, rgba(255,255,255,0.09) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    /* Sparkles */
+    .sparkle {
+      position: absolute;
+      width: 8px; height: 8px;
+      background: var(--gold);
+      clip-path: polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+      animation: floatStar 4s ease-in-out infinite;
+      opacity: 0.65;
+    }
+    .sparkle:nth-child(1) { top: 10%; left: 7%;  animation-delay: 0s;    width:9px;  height:9px; }
+    .sparkle:nth-child(2) { top: 18%; right: 9%;  animation-delay: 1.3s;  width:12px; height:12px; }
+    .sparkle:nth-child(3) { bottom: 28%; left: 12%; animation-delay: 2.5s; width:6px;  height:6px; }
+    .sparkle:nth-child(4) { bottom: 35%; right: 7%; animation-delay: 0.7s; width:10px; height:10px; }
+
+    @keyframes floatStar {
+      0%, 100% { transform: translateY(0) rotate(0deg);    opacity: 0.65; }
+      50%       { transform: translateY(-13px) rotate(18deg); opacity: 1; }
+    }
+
+    /* Logo + Badge empilhados e centralizados */
+    .hero-logo-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.4rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .logo-wrap {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.18);
+      backdrop-filter: blur(6px);
+      border: 3px solid rgba(255,255,255,0.65);
+      box-shadow: 0 6px 28px rgba(0,0,0,0.22);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .logo-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover; border-radius: 50%;
+    }
+    .logo-fallback {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.9rem; color: #fff;
+      text-align: center; line-height: 1.3; padding: 10px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.22);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 18px;
+      border-radius: 50px;
+      border: 1px solid rgba(255,255,255,0.45);
+    }
+
+    /* Títulos hero */
+    .hero-text { position: relative; z-index: 1; }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 6vw, 3rem);
+      line-height: 1.15;
+      margin-bottom: 0.5rem;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.18);
+    }
+    .hero h1 em { color: var(--gold-light); font-style: italic; }
+
+    .hero .subtitle {
+      font-size: clamp(0.9rem, 2.5vw, 1.05rem);
+      font-weight: 600;
+      opacity: 0.92;
+    }
+
+    /* ── Card Flutuante (CTA + Vagas) ── */
+    .cta-card {
+      background: #fff;
+      border-radius: 24px;
+      box-shadow: 0 12px 48px rgba(0,0,0,0.14);
+      padding: 2rem 1.8rem 1.8rem;
+      margin: -3.5rem 1.25rem 0;
+      position: relative;
+      z-index: 10;
+      text-align: center;
+    }
+
+    .cta-card-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 1.1rem;
+    }
+    .cta-card-title span { color: var(--primary); }
+
+    /* Botão CTA */
+    .btn-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 100%);
+      color: #fff;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 6px 24px rgba(196,30,69,0.4);
+      animation: pulseCTA 2.2s ease-in-out infinite;
+      transition: transform 0.2s, box-shadow 0.2s;
+      text-decoration: none;
+    }
+    .btn-cta:hover {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 10px 34px rgba(196,30,69,0.5);
+      animation: none;
+    }
+
+    @keyframes pulseCTA {
+      0%, 100% { box-shadow: 0 6px 24px rgba(196,30,69,0.4), 0 0 0 0 rgba(232,50,90,0.35); }
+      50%       { box-shadow: 0 6px 24px rgba(196,30,69,0.25), 0 0 0 12px rgba(232,50,90,0); }
+    }
+
+    /* Vagas box dentro do card */
+    .vagas-box {
+      background: linear-gradient(135deg, #FFF0F4, #FFE0EA);
+      border-radius: 14px;
+      padding: 1rem 1.2rem 0.8rem;
+      margin-top: 1.1rem;
+    }
+
+    .vagas-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #9A4060;
+      margin-bottom: 0.3rem;
+    }
+
+    .vagas-count {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--primary-2);
+      line-height: 1;
+      transition: transform 0.15s;
+    }
+    .vagas-count.bump { transform: scale(1.18); }
+
+    .vagas-bar-wrap {
+      background: #FBDCE5;
+      border-radius: 99px;
+      height: 8px;
+      margin-top: 0.7rem;
+      overflow: hidden;
+    }
+    .vagas-bar {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--primary), #FF6B8A);
+      transition: width 0.6s ease;
+    }
+
+    .vagas-info {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 0.55rem;
+    }
+
+    .cta-note {
+      font-size: 0.75rem;
+      color: #9A5070;
+      font-weight: 600;
+      margin-top: 1rem;
+    }
+
+    /* ── Seções internas ── */
+    .inner {
+      padding: 2.5rem 1.25rem 0;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.35rem, 4vw, 1.9rem);
+      color: var(--primary-2);
+      text-align: center;
+      margin-bottom: 0.35rem;
+    }
+    .section-sub {
+      text-align: center;
+      font-size: 0.88rem;
+      color: #7A3050;
+      margin-bottom: 1.6rem;
+    }
+
+    /* ── Benefícios ── */
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.9rem;
+    }
+
+    .benefit-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 1.4rem 1rem;
+      text-align: center;
+      border: 1.5px solid rgba(232,50,90,0.09);
+      box-shadow: 0 3px 14px var(--shadow);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .benefit-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 28px rgba(232,50,90,0.2);
+    }
+    .benefit-icon { font-size: 2.5rem; margin-bottom: 0.6rem; display: block; }
+    .benefit-title {
+      font-size: 0.88rem; font-weight: 800;
+      color: var(--primary-2); margin-bottom: 0.3rem;
+    }
+    .benefit-desc { font-size: 0.77rem; color: #7A4060; line-height: 1.5; }
+
+    /* ── Prova Social ── */
+    .social-proof {
+      background: linear-gradient(135deg, var(--primary-2), var(--primary));
+      color: #fff;
+      border-radius: 22px;
+      margin: 2rem 1.25rem 0;
+      padding: 1.8rem 1.5rem;
+      text-align: center;
+      box-shadow: 0 8px 28px var(--shadow);
+    }
+    .sp-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem; font-weight: 700;
+      color: var(--gold-light); line-height: 1;
+    }
+    .sp-label { font-size: 0.98rem; font-weight: 700; opacity: 0.96; margin-top: 0.3rem; }
+    .sp-sub   { font-size: 0.82rem; opacity: 0.8; margin-top: 0.25rem; }
+    .stars    { font-size: 1.3rem; margin-top: 0.7rem; letter-spacing: 2px; }
+
+    /* ── Depoimentos ── */
+    .testimonials { padding: 2rem 1.25rem 0; }
+
+    .testimonials-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .testimonial-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 1.1rem 1.2rem;
+      border-left: 4px solid var(--primary);
+      box-shadow: 0 3px 12px var(--shadow);
+    }
+    .testimonial-text {
+      font-size: 0.86rem; color: #5A2040;
+      line-height: 1.6; font-style: italic; margin-bottom: 0.65rem;
+    }
+    .testimonial-author { display: flex; align-items: center; gap: 8px; }
+    .testimonial-avatar {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--blush), var(--primary));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; flex-shrink: 0;
+    }
+    .testimonial-name { font-size: 0.8rem; font-weight: 700; color: var(--primary-2); }
+    .testimonial-role { font-size: 0.72rem; color: #9A5070; }
+
+    /* ── CTA Final ── */
+    .cta-final {
+      background: linear-gradient(145deg, #C41E45 0%, #E8325A 55%, #FF6B8A 100%);
+      color: #fff;
+      text-align: center;
+      padding: 2.8rem 1.5rem;
+      border-radius: 36px 36px 0 0;
+      margin-top: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-final::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 50% 0%, rgba(255,255,255,0.1), transparent 60%);
+      pointer-events: none;
+    }
+    .cta-final h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 5vw, 2.2rem);
+      margin-bottom: 0.5rem;
+      position: relative; z-index: 1;
+    }
+    .cta-final p {
+      font-size: 0.9rem; opacity: 0.88;
+      margin-bottom: 1.6rem;
+      position: relative; z-index: 1;
+    }
+    .btn-cta-final {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      color: var(--primary-2);
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.02rem; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.04em;
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      box-shadow: 0 6px 28px rgba(0,0,0,0.22);
+      animation: pulseCTA 2.2s ease-in-out infinite;
+      transition: transform 0.2s;
+      text-decoration: none;
+      position: relative; z-index: 1;
+    }
+    .btn-cta-final:hover { transform: translateY(-4px) scale(1.04); animation: none; }
+    .cta-urgency {
+      margin-top: 1rem; font-size: 0.8rem;
+      opacity: 0.85; font-weight: 700;
+      position: relative; z-index: 1;
+    }
+
+    /* ── Notificação Pop-up ── */
+    #notification {
+      position: fixed; bottom: 20px; left: 16px;
+      background: #fff; border-radius: 14px;
+      padding: 11px 15px;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.14);
+      display: flex; align-items: center; gap: 10px;
+      max-width: 270px; z-index: 9999;
+      transform: translateX(-120%);
+      transition: transform 0.45s cubic-bezier(0.34,1.56,0.64,1), opacity 0.4s;
+      opacity: 0;
+      border-left: 4px solid var(--primary);
+    }
+    #notification.show { transform: translateX(0); opacity: 1; }
+    .notif-icon {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), #FF6B8A);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; font-size: 1rem;
+    }
+    .notif-name { font-size: 0.8rem; font-weight: 800; color: var(--primary-2); }
+    .notif-msg  { font-size: 0.73rem; color: #7A3050; }
+
+    /* ── Loading Overlay ── */
+    #loading-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(196,30,69,0.93);
+      z-index: 99999;
+      flex-direction: column;
+      align-items: center; justify-content: center;
+      color: #fff; gap: 1.2rem;
+    }
+    #loading-overlay.active { display: flex; }
+    .spinner {
+      width: 50px; height: 50px;
+      border: 5px solid rgba(255,255,255,0.25);
+      border-top-color: #fff; border-radius: 50%;
+      animation: spin 0.85s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading-text { font-size: 1rem; font-weight: 700; letter-spacing: 0.04em; }
+
+    /* ── Footer ── */
+    .footer {
+      text-align: center;
+      padding: 1.4rem;
+      font-size: 0.72rem;
+      color: #B06080;
+      background: #FFF0F4;
+    }
+
+    /* ── Responsivo ── */
+    @media (max-width: 400px) {
+      .cta-card { margin: -3rem 0.8rem 0; padding: 1.6rem 1.2rem 1.4rem; }
+      .logo-wrap { width: 115px; height: 115px; }
+      .vagas-count { font-size: 2.6rem; }
+    }
+
+    @media (min-width: 600px) {
+      .testimonials-grid { display: grid; grid-template-columns: repeat(2,1fr); }
+      .cta-card { max-width: 440px; margin-left: auto; margin-right: auto; }
+    }
+
+    @media (min-width: 800px) {
+      .benefits-grid { grid-template-columns: repeat(4,1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Ir para o conteúdo principal</a>
+
+  <div class="page-wrap">
+
+  <!-- Banner Topo -->
+  <div class="top-banner" role="banner">
+    💍 Grupo fechado para noivas &nbsp;·&nbsp; 100% GRATUITO &nbsp;·&nbsp; 💍
+  </div>
+
+  <!-- Hero -->
+  <header class="hero" id="main">
+    <span class="sparkle" aria-hidden="true"></span>
+    <span class="sparkle" aria-hidden="true"></span>
+    <span class="sparkle" aria-hidden="true"></span>
+    <span class="sparkle" aria-hidden="true"></span>
+
+    <!-- Logo centralizado + badge abaixo -->
+    <div class="hero-logo-block">
+      <div class="logo-wrap">
+        <img src="logo.png" alt="Achadinhos das Noivas"
+          onerror="this.parentElement.innerHTML='<div class=\'logo-fallback\'>✨<br>Achadinhos<br>das Noivas</div>'" />
+      </div>
+      <span class="hero-badge">✨ Grupo Exclusivo para Noivas</span>
+    </div>
+
+    <!-- Títulos -->
+    <div class="hero-text">
+      <h1>Achadinhos <em>das Noivas</em></h1>
+      <p class="subtitle">Monitoramento real de preços com promoções que chegam a 90% OFF 💕</p>
+    </div>
+  </header>
+
+  <!-- Card flutuante: CTA + Vagas -->
+  <section class="cta-card" aria-label="Entrar no grupo">
+    <p class="cta-card-title">👇 <span>Entre no nosso Grupo VIP!</span></p>
+
+    <a href="#" class="btn-cta" id="btn-hero" onclick="entrar(event)" role="button" aria-label="Entrar no grupo agora">
+      <span>💬</span> ENTRAR NO GRUPO AGORA
+    </a>
+
+    <div class="vagas-box" aria-live="polite" aria-atomic="true">
+      <p class="vagas-label">⚠️ Vagas se esgotando hoje:</p>
+      <div class="vagas-count" id="vagas-num" aria-label="vagas restantes">35</div>
+      <div class="vagas-bar-wrap">
+        <div class="vagas-bar" id="vagas-bar" style="width:10%"></div>
+      </div>
+      <p class="vagas-info" id="vagas-info">🔥 Já somos mais de 20 mil noivas no grupo!</p>
+    </div>
+
+    <p class="cta-note">🔒 Gratuito</p>
+  </section>
+
+  <!-- Benefícios -->
+  <section class="inner" aria-label="Benefícios do grupo">
+    <h2 class="section-title">Por que entrar?</h2>
+    <p class="section-sub">Tudo que você precisa para o casamento dos sonhos gastando menos</p>
+
+    <div class="benefits-grid">
+      <article class="benefit-card">
+        <span class="benefit-icon">💎</span>
+        <p class="benefit-title">Descontos Reais</p>
+        <p class="benefit-desc">Até 70% OFF em promoções reais de preços monitorados diariamente</p>
+      </article>
+      <article class="benefit-card">
+        <span class="benefit-icon">🎟️</span>
+        <p class="benefit-title">Cupons Exclusivos</p>
+        <p class="benefit-desc">Cupons que só a nossa comunidade tem acesso</p>
+      </article>
+      <article class="benefit-card">
+        <span class="benefit-icon">💍</span>
+        <p class="benefit-title">Achados Virais</p>
+        <p class="benefit-desc">Os produtos mais amados pelas noivas com preços imbatíveis</p>
+      </article>
+      <article class="benefit-card">
+        <span class="benefit-icon">📲</span>
+        <p class="benefit-title">Tudo Num Só Lugar</p>
+        <p class="benefit-desc">As melhores ofertas chegam direto no seu WhatsApp</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Prova Social -->
+  <section class="social-proof" aria-label="Comunidade">
+    <div class="sp-number">20.000+</div>
+    <p class="sp-label">Noivas já no grupo!</p>
+    <p class="sp-sub">Uma comunidade que cresce a cada dia com noivas de todo o Brasil</p>
+    <div class="stars" aria-label="5 estrelas">⭐⭐⭐⭐⭐</div>
+  </section>
+
+  <!-- Depoimentos -->
+  <section class="testimonials" aria-label="Depoimentos">
+    <h2 class="section-title">O que as noivas dizem</h2>
+    <p class="section-sub">Histórias reais de quem já economizou com a gente</p>
+
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <p class="testimonial-text">"Economizei mais de R$800 no enxoval só com os cupons do grupo. Recomendo demais para todas as noivas!"</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">👰</div>
+          <div>
+            <p class="testimonial-name">Ana Carolina S.</p>
+            <p class="testimonial-role">Casou em fevereiro · São Paulo</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <p class="testimonial-text">"Encontrei a decoração dos meus sonhos por metade do preço! O grupo é uma mina de ouro para noivas economizar."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">💕</div>
+          <div>
+            <p class="testimonial-name">Juliana M.</p>
+            <p class="testimonial-role">Casou em março · Rio de Janeiro</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <p class="testimonial-text">"Cada dia tem promoção nova e os cupons são reais. Já indiquei para todas as minhas amigas noivas!"</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">✨</div>
+          <div>
+            <p class="testimonial-name">Fernanda L.</p>
+            <p class="testimonial-role">Casou em janeiro · Belo Horizonte</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <p class="testimonial-text">"Graças ao grupo consegui comprar meu vestido de noiva com 60% de desconto. Simplesmente inacreditável!"</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">👗</div>
+          <div>
+            <p class="testimonial-name">Camila R.</p>
+            <p class="testimonial-role">Casou em abril · Curitiba</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Final -->
+  <footer class="cta-final">
+    <h2>Garanta sua vaga agora! 💕</h2>
+    <p>As vagas estão acabando e novas noivas entram a cada minuto.<br>Não fique de fora dos melhores achadinhos!</p>
+    <a href="#" class="btn-cta-final" id="btn-final" onclick="entrar(event)" role="button">
+      <span>💬</span> QUERO ENTRAR NO GRUPO
+    </a>
+    <p class="cta-urgency">⚡ Vagas limitadas — garanta a sua antes que acabe!</p>
+  </footer>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p>© 2025 Achadinhos das Noivas · Todos os direitos reservados</p>
+    <p style="margin-top:4px;">Feito com 💕 para noivas de todo o Brasil</p>
+  </div>
+
+  </div><!-- /page-wrap -->
+
+  <!-- Notificação -->
+  <div id="notification" role="status" aria-live="polite">
+    <div class="notif-icon">👰</div>
+    <div class="notif-text">
+      <div class="notif-name" id="notif-name">Maria de São Paulo</div>
+      <div class="notif-msg"  id="notif-msg">acabou de entrar no grupo! ✨</div>
+    </div>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div id="loading-overlay" aria-live="polite">
+    <div class="spinner"></div>
+    <p class="loading-text">Entrando no grupo... aguarde 💕</p>
+  </div>
+
+  <script>
+    const LINK_GRUPO = 'https://chat.whatsapp.com/Fij8aCO7Z0u1RSQ8tJ1opz?mode=gi_t';
+
+    const nomes = [
+      'Ana','Beatriz','Carolina','Daniela','Eduarda','Fernanda',
+      'Gabriela','Helena','Isabela','Juliana','Kamila','Leticia',
+      'Mariana','Natália','Olivia','Patricia','Rafaela','Sabrina',
+      'Thaís','Valentina','Viviane','Yasmin','Larissa','Amanda'
+    ];
+    const cidades = [
+      'São Paulo','Rio de Janeiro','Belo Horizonte','Curitiba',
+      'Florianópolis','Salvador','Fortaleza','Recife',
+      'Porto Alegre','Brasília','Goiânia','Manaus'
+    ];
+
+    // Contador de Vagas
+    const MAX_VAGAS = 35;
+    let vagasAtuais = MAX_VAGAS;
+    const vagasEl = document.getElementById('vagas-num');
+    const barEl   = document.getElementById('vagas-bar');
+    const infoEl  = document.getElementById('vagas-info');
+
+    function atualizarVagas() {
+      const ocupadas = MAX_VAGAS - vagasAtuais;
+      const pct = Math.min(100, (ocupadas / MAX_VAGAS) * 100);
+      barEl.style.width = pct + '%';
+      if (vagasAtuais <= 8) {
+        infoEl.textContent = '🚨 Últimas vagas! Corra antes que feche!';
+        infoEl.style.color = '#C41E45';
+      }
+    }
+
+    setInterval(() => {
+      if (vagasAtuais > 5) {
+        const dec = Math.floor(Math.random() * 3) + 1;
+        vagasAtuais = Math.max(5, vagasAtuais - dec);
+        vagasEl.textContent = vagasAtuais;
+        vagasEl.classList.add('bump');
+        setTimeout(() => vagasEl.classList.remove('bump'), 200);
+        atualizarVagas();
+      }
+    }, 2500);
+
+    atualizarVagas();
+
+    // Notificações
+    const notifEl   = document.getElementById('notification');
+    const notifName = document.getElementById('notif-name');
+    const notifMsg  = document.getElementById('notif-msg');
+
+    function mostrarNotificacao() {
+      const nome   = nomes[Math.floor(Math.random() * nomes.length)];
+      const cidade = cidades[Math.floor(Math.random() * cidades.length)];
+      notifName.textContent = nome + ' de ' + cidade;
+      notifMsg.textContent  = 'acabou de entrar no grupo! ✨';
+      notifEl.classList.add('show');
+      setTimeout(() => notifEl.classList.remove('show'), 3500);
+    }
+
+    setTimeout(() => { mostrarNotificacao(); setInterval(mostrarNotificacao, 8000); }, 4000);
+
+    // Entrar no grupo
+    function entrar(e) {
+      e.preventDefault();
+      const overlay = document.getElementById('loading-overlay');
+      overlay.classList.add('active');
+      if (typeof fbq === 'function') fbq('track', 'Lead');
+      setTimeout(() => {
+        overlay.classList.remove('active');
+        if (LINK_GRUPO && LINK_GRUPO !== '#') {
+          window.location.href = LINK_GRUPO;
+        } else {
+          overlay.classList.remove('active');
+          alert('⚠️ Configure o link do grupo em LINK_GRUPO no script!');
+        }
+      }, 1500);
+    }
+  </script>
+
+</body>
+</html>
